@@ -24,6 +24,15 @@ python game.py
 ## Status
 - [x] `NumericTicTacToe` class: window, 3x3 grid, number picker, New Game button.
 - [x] Basic win/draw helpers: `is_winning_line`, `check_winner`, `is_board_full`, `is_draw`.
+- [x] Bot: `move_suggestion(board, bot_numbers, opponent_numbers) -> (row, col, number) | None`.
+  Scores every possible move: win now (+1000); for each line left with one empty cell,
+  missing number held by opponent (-100), missing number held by bot (+10). Random tie-break.
+  Wired into the UI: human = Odd, bot = Even (`BOT_SIDE`).
+- [x] Mode toggle under the board: "Human vs Bot" / "Human vs Human". Sets `self.bot_player`
+  (`BOT_SIDE` or `None`) and starts a new game; names come from `player_name()`.
+- [x] Undo/Redo buttons: `history` / `redo_stack` of `(player, row, col, number)`. Undo clears
+  the cell and gives the number back to its player; against the bot one Undo takes back the
+  bot's reply and the human's move. A new move clears the redo stack.
 
 ## Next tasks
 1. **Game win logic**: finish and harden the win/draw rules: validate moves (cell empty, number unused, number belongs to the current player), handle the early draw cleanly, and add unit tests for wins, draws and invalid moves.
